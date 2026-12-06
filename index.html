@@ -84,7 +84,7 @@
 
   <!-- SEASONAL SHELF -->
   <div class="shelf" id="seasonalShelf">
-    <div class="section-head" style="margin-top:0"><h2 style="font-size:1.1rem">This Season's Shelf</h2><span class="section-sub">Reader favourites</span></div>
+    <div class="section-head" style="margin-top:0"><h2 style="font-size:1.1rem">This Season's Shelf</h2><span class="section-sub">December gift picks (real sales + Christmas reads) &middot; <a href="blog/index.html" style="color:inherit;text-decoration:underline">parent guides</a></span></div>
     <div class="shelf-track" id="shelfTrack"></div>
   </div>
 
@@ -310,15 +310,46 @@ let CATALOG = [];
 let activeTab = "All";
 
 const SEASONAL_SHELF_SIZE = 14;
+// Curated Dec 2026: Q4 push ASINs first (sales_marketing_sync), then fill with top units_sold.
+const SEASONAL_PIN_ASINS = [
+  "B0FRSXLYSM","B0FSD98DJQ","B0G2Y6Q1JT","B0G37FKS9B","B0G37JXQH4","B0G6TF6NJ3",
+  "B0G26KPF2Q","B0HF5G5RX1","B0FHWCMYK7","B0G63T5N1C","B0G3DZDDFF","B0FJ8VZPFS"
+];
+const SEASONAL_BLOG_LINK = {
+  "B0FRSXLYSM": "blog/getting-ready-montessori-christmas-toddlers-preschoolers.html",
+  "B0FSD98DJQ": "blog/meaningful-christmas-traditions-with-toddlers-calm-season.html",
+  "B0G2Y6Q1JT": "blog/meaningful-christmas-traditions-with-toddlers-calm-season.html",
+  "B0G37FKS9B": "blog/getting-ready-montessori-christmas-toddlers-preschoolers.html",
+  "B0G37JXQH4": "blog/christmas-movie-with-children-montessori-guide-for-parents.html",
+  "B0G26KPF2Q": "blog/how-to-help-a-toddler-with-gentle-hands-through-every-big.html",
+  "B0HF5G5RX1": "blog/why-your-toddler-fights-the-car-seat-every-time-they-get-in.html",
+  "B0G63T5N1C": "blog/why-is-my-toddler-scared-of-the-dark-at-bedtime-and-what.html"
+};
+function shelfHref(book){
+  if (SEASONAL_BLOG_LINK[book.asin]) return SEASONAL_BLOG_LINK[book.asin];
+  return buyUrl(book);
+}
+function shelfTarget(book){
+  return SEASONAL_BLOG_LINK[book.asin] ? "" : ' target="_blank" rel="noopener"';
+}
 
 function renderShelf(){
-  const bySales = CATALOG.filter(b=>b.stream==="children" && !isDeprioritized(b))
-    .sort((a,b)=>(b.units_sold||0)-(a.units_sold||0))
-    .slice(0, SEASONAL_SHELF_SIZE);
-  document.getElementById("shelfTrack").innerHTML = bySales.map(b=>{
+  const eligible = CATALOG.filter(b=>b.stream==="children" && !isDeprioritized(b));
+  const byAsin = Object.fromEntries(eligible.map(b=>[b.asin,b]));
+  const picked = [];
+  const seen = new Set();
+  SEASONAL_PIN_ASINS.forEach(asin=>{
+    if (byAsin[asin] && !seen.has(asin)){ picked.push(byAsin[asin]); seen.add(asin); }
+  });
+  eligible.sort((a,b)=>(b.units_sold||0)-(a.units_sold||0));
+  for (const b of eligible){
+    if (picked.length >= SEASONAL_SHELF_SIZE) break;
+    if (!seen.has(b.asin)){ picked.push(b); seen.add(b.asin); }
+  }
+  document.getElementById("shelfTrack").innerHTML = picked.map(b=>{
     const w = dynamicCoverWidth(b, 158);
     return `
-    <a class="shelf-card" href="${buyUrl(b)}" target="_blank" rel="noopener">
+    <a class="shelf-card" href="${shelfHref(b)}"${shelfTarget(b)}>
       <div class="shelf-cover" style="width:${w}px">${dynamicCoverImg(b)}</div>
       <div class="shelf-name" style="max-width:${w}px">${b.title}</div>
     </a>`;
