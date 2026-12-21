@@ -18,4 +18,8 @@ User-agent: Google-Extended
 Allow: /
 Disallow: /legacy/
 
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /legacy/
+
 Sitemap: https://boonhousepublishing.com/sitemap.xml
