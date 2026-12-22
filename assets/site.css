@@ -200,7 +200,13 @@ h1,h2,h3,h4{font-family:var(--serif);font-weight:700;line-height:1.18;color:var(
 .article-body ol li{margin-bottom:.45rem}
 .article-body .script-box{border-left:3px solid var(--accent);background:var(--panel);padding:.9rem 1.1rem;margin:1.2rem 0}
 .article-body .script-box p{margin:.35rem 0}
+.article-body .jump-list{background:var(--panel);border:1px solid var(--rule);border-radius:var(--radius);padding:.8rem 1.05rem;margin:.9rem 0 1.4rem;font-size:.86rem}
+.article-body .jump-list-title{font-family:var(--serif);font-weight:700;font-size:.82rem;text-transform:uppercase;letter-spacing:.04em;color:var(--ink);margin:0 0 .35rem!important}
+.article-body .jump-list ul{margin:.2rem 0 0 1.1rem;line-height:1.55}
+.article-body .jump-list li{margin-bottom:.22rem}
+.article-body .inline-buy-row{margin:.4rem 0 1.25rem}
 .article-body a{color:var(--accent);text-decoration:underline;text-underline-offset:2px}
+.article-body a.btn{color:#fff!important;text-decoration:none}
 .book-cta-box{margin-top:2.2rem;padding:1.35rem 1.4rem;background:var(--panel);border:1px solid var(--rule);border-radius:var(--radius-lg);border-left:3px solid var(--accent);box-shadow:var(--shadow-sm)}
 .book-cta-box .shelf-header{margin-bottom:1rem}
 .book-cta-box .shelf-header strong{font-family:var(--serif);font-size:1.05rem}
