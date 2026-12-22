@@ -23,3 +23,7 @@ Allow: /
 Disallow: /legacy/
 
 Sitemap: https://boonhousepublishing.com/sitemap.xml
+
+# Machine-readable discovery (AI + feeds)
+# LLMs: https://boonhousepublishing.com/llms.txt
+# RSS: https://boonhousepublishing.com/rss.xml
